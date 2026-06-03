@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Card</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Card Wrapper -->
+        <div class="card-wrapper">
+            <div class="card">
+                <div class="outside">
+                    <h1>Happy Birthday</h1>
+                    <h3>Ms Parida &hearts; , may god bless you with lots of happiness and takeaway all ur problems!<br>
+                        Am always there for you & am really super proud of you Starlight. Happy Birthday to my Favourite Person &hearts; </h3>
+                </div>
+                <div class="inside">
+                    <img src="cakegif.gif" alt="Birthday Cake"/>
+                    <h3>Asole to aaj ar cake katate parlam naa, taaii eii virtual cake e tor Birthday te!</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frames Section -->
+        <div class="block">
+            <div class="frames frame1">
+                <img src="img1.jpg" alt="">
+                <p>Keep smiling, Keep shining like this photo where you are shining like princess &hearts;</p>
+            </div>
+            <div class="frames frame2">
+                <img src="img2.jpg" alt="">
+                <p>Sob somoy tor paase thakbo, and hamesha khayal rakhunga in every possible way &hearts;</p>
+            </div>
+            <div class="frames frame3">
+                <img src="img3.jpg" alt="">
+                <p>Thank you for existing and being there for me as a lady luck and proud to have you in life &hearts;</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti container -->
+    <div class="confetti"></div>
+
+    <!-- Tap-to-flip + Confetti script -->
+    <script>
+        const card = document.querySelector('.card');
+        card.addEventListener('click', () => {
+            card.classList.toggle('flipped');
+        });
+
+        // Confetti generator
+        const confettiContainer = document.querySelector('.confetti');
+        for (let i = 0; i < 50; i++) {
+            const piece = document.createElement('div');
+            piece.classList.add('confetti-piece');
+            piece.style.left = Math.random() * 100 + 'vw';
+            piece.style.animationDelay = Math.random() * 5 + 's';
+            piece.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 60%)`;
+            confettiContainer.appendChild(piece);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital@1&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    font-family: 'Bodoni Moda', serif;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),url(bday.gif);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Card flip wrapper */
+.container {
+    perspective: 1000px;
+}
+
+.card-wrapper {
+    width: 320px;
+    height: 420px;
+    position: relative;
+    margin-bottom: 60px; /* ✅ extra spacing below the card */
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.2s ease-in-out;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    cursor: pointer;
+}
+
+/* Hover flip for desktop */
+.card-wrapper:hover .card {
+    transform: rotateY(180deg);
+}
+
+/* Tap flip for mobile */
+.card.flipped {
+    transform: rotateY(180deg);
+}
+
+.outside, .inside {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    text-align: center;
+    padding: 1.5rem;
+    position: absolute;
+    backface-visibility: hidden;
+}
+
+.outside {
+    background: linear-gradient(135deg, #ffe4c4, #ffb6b9);
+}
+.outside h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #e63946;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+}
+.outside h3 {
+    font-size: 1.1rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+.inside {
+    background: linear-gradient(135deg, #fff176, #ffd54f);
+    transform: rotateY(180deg);
+}
+.inside h3 {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #444;
+}
+.inside img {
+    width: 160px;
+    animation: bounce 2s infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Frames section */
+.block {
+    display: flex;
+    flex-wrap: wrap; /* ✅ ensures wrapping */
+    justify-content: center;
+    align-items: flex-start; /* ✅ prevents overlap vertically */
+    gap: 30px; /* ✅ more spacing between frames */
+    max-width: 900px;
+}
+
+.frames {
+    width: 260px;
+    height: 180px;
+    background: rgba(255,255,255,0.8);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.frames:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 12px 25px rgba(255,255,255,0.7);
+}
+
+.frames img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+.frames p {
+   font-size: 16px;
+   font-weight: bold;
+   text-align: center;
+   color: #222;
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+  .card-wrapper, .card {
+    width: 260px;
+    height: 340px;
+  }
+
+  .frames {
+    width: 200px;
+    height: auto;
+  }
+
+  .frames img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .outside h1 {
+    font-size: 2rem;
+  }
+
+  .outside h3, .inside h3 {
+    font-size: 1rem;
+  }
+}
+
+/* Confetti animation */
+.confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 20px;
+    opacity: 0.8;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
